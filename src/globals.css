@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root,
+html.light {
+  --bg-main: #F4F7FB;
+  --bg-sidebar: #FFFFFF;
+  --bg-topbar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F8FAFC;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --border-color: #E2E8F0;
+  --emergency-red: #DC2626;
+  --tech-blue: #2563EB;
+  --success-green: #16A34A;
+  --warning-amber: #D97706;
+  --unknown-gray: #64748B;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg-main: #0B1120;
+  --bg-sidebar: #101827;
+  --bg-topbar: #101827;
+  --bg-card: #151F30;
+  --bg-elevated: #1B273A;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-color: #263449;
+  --emergency-red: #EF4444;
+  --tech-blue: #3B82F6;
+  --success-green: #22C55E;
+  --warning-amber: #F59E0B;
+  --unknown-gray: #64748B;
+  --card-shadow: none;
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border-color);
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-inter), var(--font-noto-bengali), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Custom scrollbar for command center */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+/* Theme-aware Leaflet popups & controls */
+.leaflet-container {
+  background: var(--bg-elevated) !important;
+  font-family: inherit !important;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow) !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Accessibility Mode Overrides */
+html.a11y-large-text {
+  font-size: 18px;
+}
+
+html.a11y-high-contrast * {
+  border-color: currentColor !important;
+}
