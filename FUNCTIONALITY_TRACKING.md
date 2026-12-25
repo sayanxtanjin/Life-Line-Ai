@@ -1,0 +1,22 @@
+# SHUROKKHA (সুরক্ষা) — Functionality Tracking Matrix
+
+Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `IMPLEMENTED`, `TESTED AND VERIFIED`.
+
+| Feature Name | Frontend | Backend | Database | Integration | Security | Testing | Remaining Blockers / Notes |
+|---|---|---|---|---|---|---|---|
+| Public Landing, About, Contact, Privacy, Terms | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Landing stats read live from `/api/public/stats`. |
+| Authentication (Register, Login, Logout, Recovery) | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Dual backend: Supabase Auth when configured, HMAC-SHA256 + scrypt local demo auth when unconfigured. |
+| 5-Role RBAC & Tenant Isolation | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Server-side enforcement verified; PostgreSQL RLS migration `0002_rls_policies.sql` ready for hosted Supabase. |
+| Citizen Dashboard & Report Tracking | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Live multi-station statuses, combined progress, follow-up info submission. |
+| Multimodal Emergency Reporting (Text, Image, Voice, GPS/Map) | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Browser Web Speech API depends on client browser support; manual text fallback included. |
+| Google Gemini AI Incident Intelligence | IMPLEMENTED | IMPLEMENTED | TESTED AND VERIFIED | BLOCKED | TESTED AND VERIFIED | IMPLEMENTED | Requires `GEMINI_API_KEY` in `.env.local` for live Gemini API calls; demo simulation verified when enabled in Demo Mode. |
+| Intelligent Multi-Station Routing Engine & Outbox | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Simultaneous Fire + Healthcare, conditional hazard matching, manual queue, delivery failure isolation & retry verified. |
+| Service Station Directory & Coverage Matching | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Real external organizational API webhooks require partner credentials (`INTERNAL_INBOX` operational). |
+| Independent Station Dashboards & Staff Mgmt | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Station A isolated from Station B; independent acknowledge, review, notes, info request, out-of-scope, complete. |
+| Main Administrator Command Center & Verification | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | 8 KPIs, verification, manual routing, duplicate review, responder assignment, audit logs, demo reset. |
+| Interactive Leaflet Emergency Map & Clustering | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | OpenStreetMap + `leaflet.markercluster`, severity-coded markers, station badges, category/severity/status filters. |
+| Responder Dashboard & Assignments | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Scoped to assigned incidents only; acknowledge, progress notes, completion update. |
+| Real-Time Notifications | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | IMPLEMENTED | Supabase Realtime channel when Supabase configured + 8s live polling fallback. External email/SMS blocked pending provider credentials. |
+| Duplicate Incident Detection | IMPLEMENTED | IMPLEMENTED | IMPLEMENTED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Token + geo + time similarity scoring; human confirm/dismiss required. |
+| Analytics, Charts, CSV & PDF Exports | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | Recharts visualizations + date range filters + CSV & jsPDF downloads. |
+| Bangla & English Support + Dark/Light/System Themes | TESTED AND VERIFIED | TESTED AND VERIFIED | TESTED AND VERIFIED | IMPLEMENTED | TESTED AND VERIFIED | TESTED AND VERIFIED | `Inter` + `Noto Sans Bengali`, zero-flash theme initialization, mobile responsive verified. |
